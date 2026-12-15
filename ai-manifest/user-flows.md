@@ -21,3 +21,7 @@
 - Applications Electron/Chromium: éviter les forçages de repaint agressifs.
 - Fenêtres minimisées: matching plus permissif mais contrôlé.
 - Changement de topologie écrans: si le scénario possède des métadonnées d'affichage, adapter les positions; sinon avertir qu'une resauvegarde est recommandée.
+
+## Contrôle et portée
+
+Parcours conservés de la mémoire initiale et du [README](../README.md); points d'entrée UI observés dans [window_manager.pyw](../window_manager.pyw). La restauration comprend en plus une passe finale des fenêtres tardives dans [restorer.py](../wm_engine/restorer.py). Pour chaque parcours, les contrôles et effets sont dans [exploitation](exploitation.md). Ces actions n'ont pas été exécutées lors de l'audit documentaire du 2026-12-14.

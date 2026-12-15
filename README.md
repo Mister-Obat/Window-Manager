@@ -4,7 +4,6 @@
 Elle mémorise la position, la taille, l'état et le contexte des fenêtres pour une restauration fiable après redémarrage ou relance d'applications. 
 
 ![Window Manager Main](screenshot.png)
-![Window Manager Options](screenshot2.png)
 
 ## Fonctionnalités
 
@@ -24,14 +23,16 @@ Elle mémorise la position, la taille, l'état et le contexte des fenêtres pour
 ### Configuration
 1.  Clonez le dépôt :
     ```bash
-    git clone https://github.com/Mister-Obat/Window-Manager-2.git
-    cd "Window Manager"
+    git clone https://github.com/Mister-Obat/Window-Manager.git
+    cd Window-Manager
     ```
 
 2.  Installez les dépendances :
     ```bash
-    pip install -r requirements.txt
+    python -m pip install -r requirements-lock.txt
     ```
+
+Voir [RESTORE.md](RESTORE.md) pour une restauration sur machine vierge, les données exclues et les limites de vérification.
 
 ## Utilisation
 

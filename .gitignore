@@ -52,3 +52,9 @@ $RECYCLE.BIN/
 debug.log
 settings.json
 layouts.json
+
+# Données privées et journaux de diagnostic
+private-backup/
+layouts.json.*
+settings.json.*
+*.log

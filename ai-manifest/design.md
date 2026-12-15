@@ -14,3 +14,7 @@
 ## Règles d'évolution
 - Préférer patchs localisés dans `scanner`/`matcher`/`restorer` plutôt que refonte globale.
 - Toute nouvelle heuristique doit être désactivable par contexte si risque de régression.
+
+## Provenance et contrôle
+
+Principes conservés de la mémoire antérieure; le code UI [window_manager.pyw](../window_manager.pyw) expose les méthodes de tags de logs et de suppression des doublons. Leur présence a été observée le 2026-12-14, sans validation visuelle. Les critères UX restent des exigences; le ticket DBG-20260324-03 reste en monitoring.

@@ -1,37 +1,20 @@
-# Window Manager Manifest
+# Window Manager
 
-## Vision
-Window Manager sauvegarde puis restaure des dispositions de fenêtres Windows (position, taille, état, contexte) de façon fiable après redémarrage ou relance d'apps.
+Application desktop pour les utilisateurs Windows souhaitant retrouver leur espace de travail après redémarrage ou relance d'applications : scénarios de fenêtres, géométrie, état et contexte. L'intention est une restauration fiable et explicable, sans associer une fenêtre à la mauvaise cible.
 
-## Scope Actuel
+## Contraintes dès l'entrée
 
-### 1. Capture de layout
-- Énumération des fenêtres visibles via Win32.
-- Filtrage par titre/classe/settings.
-- Sauvegarde des métadonnées utiles: `rect`, `show_cmd`, `cmdline`, `cwd`, URL navigateur, dossier Explorer.
-- Sauvegarde du contexte d'affichage utile à la restauration: profil moniteurs + moniteur d'origine de chaque fenêtre.
+Placement déterministe, y compris minimisé; préserver les protections Electron/Chromium contre les repaint agressifs. Toute modification du restore doit être traçable dans le suivi debug. Lire les [règles locales](regles-locales.md) avant une intervention technique. Les données locales peuvent contenir titres, URL et chemins privés : ne pas les republier.
 
-### 2. Restauration de layout
-- Matching des fenêtres existantes puis placement immédiat.
-- Lancement séquentiel des fenêtres manquantes puis placement.
-- Support états normal / minimisé / maximisé.
-- Si la topologie écrans a changé depuis la sauvegarde, adaptation déterministe des positions quand les métadonnées écran sont disponibles.
+[Instructions selon la demande](instructions/index.md)
 
-### 3. Configuration utilisateur
-- Réglages globaux + overrides par slot/scénario.
-- Exclusions de titres/processus.
-- Option démarrage automatique de l'app au boot.
+## Trouver une réponse
 
-## Invariants & Contraintes
-- Correctness first: une fenêtre ne doit pas être matchée à la mauvaise cible.
-- Le placement doit rester déterministe, même avec fenêtres minimisées.
-- Les heuristiques agressives de repaint/résize doivent rester sûres pour les apps modernes (Electron/Chromium).
-- Toute modif de logique de restore doit être traçable dans `ai-manifest/debug/README.md`.
+- Comprendre les capacités, les limites et le correctif Electron → [fonctionnalités](features.md).
+- Sauvegarder, restaurer ou démarrer avec Windows → [parcours utilisateur](user-flows.md).
+- Comprendre l'interface et les critères UX → [design](design.md).
+- Trouver les modules, données et prérequis → [stack](tech-stack.md), [exploitation et vérification](exploitation.md).
+- Diagnostiquer un incident, retrouver les décisions et essais → [suivi debug](debug/README.md).
+- Dialoguer avec le projet → je sauvegarde et restaure des dispositions Windows; je peux expliquer mes limites, sans garantir l'identité des fenêtres par des heuristiques. Croiser fonctionnalités et suivi debug pour une relance sur les écrans ou Electron. Ce « je » n'ajoute aucune personnalité ni capacité; une réflexion n'autorise pas une réalisation.
 
-## Structure /ai-manifest/
-- `index.md`: vision et invariants globaux.
-- `tech-stack.md`: stack et APIs système.
-- `features.md`: fonctionnalités et limites.
-- `design.md`: principes UI et UX.
-- `user-flows.md`: parcours utilisateur.
-- `debug/README.md`: tickets actifs et historique debug.
+État documentaire recoupé le 2026-12-14 avec le README et les sources : capacités observées dans le code, fonctionnement interactif non exécuté. Les tickets en monitoring ne valent pas validation utilisateur.
